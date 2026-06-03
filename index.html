@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحدي بناء الكتلة وتقويم القامة</title>
+<style>
+*,::after,::before{box-sizing:border-box;margin:0;padding:0}
+html{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{background:#0f172a;color:#e2e8f0;min-height:100vh;padding:1rem}
+.container{max-width:1024px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+.card{background:linear-gradient(135deg,#1e293b,#1e293be0);border:1px solid #33415580;border-radius:1rem;padding:1.25rem;transition:all .3s}
+.card:hover{transform:translateY(-1px);box-shadow:0 10px 40px -10px #00000080}
+.card-glass{background:#1e293b99;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #33415580;border-radius:1rem;padding:1.25rem}
+.header-card{display:flex;align-items:center;justify-content:space-between}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-sm{font-size:.875rem;line-height:1.25rem}
+.text-xs{font-size:.75rem;line-height:1rem}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.font-medium{font-weight:500}
+.font-semibold{font-weight:600}
+.text-white{color:#fff}
+.text-emerald{color:#34d399}
+.text-slate{color:#94a3b8}
+.text-slate-dark{color:#64748b}
+.text-indigo{color:#a5b4fc}
+.text-amber{color:#fbbf24}
+.tracking-wider{letter-spacing:.1em}
+.uppercase{text-transform:uppercase}
+.text-center{text-align:center}
+.leading-relaxed{line-height:1.625}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.items-center{align-items:center}
+.items-start{align-items:flex-start}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.gap-1{gap:.25rem}
+.gap-2{gap:.5rem}
+.gap-3{gap:.75rem}
+.gap-4{gap:1rem}
+.flex-wrap{flex-wrap:wrap}
+.grid{display:grid}
+.grid-cols-2{grid-template-columns:repeat(2,1fr)}
+.p-2{padding:.5rem}
+.p-3{padding:.75rem}
+.p-4{padding:1rem}
+.p-5{padding:1.25rem}
+.px-3{padding-left:.75rem;padding-right:.75rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.py-2{padding-top:.5rem;padding-bottom:.5rem}
+.py-4{padding-top:1rem;padding-bottom:1rem}
+.mt-1{margin-top:.25rem}
+.mt-2{margin-top:.5rem}
+.mt-3{margin-top:.75rem}
+.mt-4{margin-top:1rem}
+.mb-2{margin-bottom:.5rem}
+.mb-3{margin-bottom:.75rem}
+.mb-4{margin-bottom:1rem}
+.cal-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.375rem}
+.day-cell{position:relative;border-radius:.75rem;border:1px solid #334155;padding:.5rem .25rem;text-align:center;cursor:pointer;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .25s;user-select:none}
+.day-cell:hover{transform:translateY(-2px);box-shadow:0 8px 25px -5px #00000066}
+.day-cell.training{background:#1e293b33;border-color:#0478574d}
+.day-cell.rest{background:#1e293b66;border-color:#3341554d;opacity:.65}
+.day-cell.completed{border-color:#10b981;background:#10b9811a}
+.day-cell.today{box-shadow:0 0 0 2px #10b981;outline:2px solid #0f172a;outline-offset:2px}
+.day-cell.future{opacity:.5}
+.day-cell .day-num{font-size:.9rem;font-weight:700;color:#fff;line-height:1.2}
+.day-cell .day-label{font-size:.65rem;font-weight:500;margin-top:2px}
+.day-cell .day-label.train{color:#34d39999}
+.day-cell .day-label.rest{color:#94a3b8}
+.day-cell .day-date{font-size:.6rem;color:#475569;margin-top:1px}
+.day-cell .check-mark{position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;background:#10b981;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700;box-shadow:0 2px 8px #00000066;opacity:0;transform:scale(.5);transition:all .25s}
+.day-cell.completed .check-mark{opacity:1;transform:scale(1)}
+html[dir="rtl"] .day-cell .check-mark{right:auto;left:-5px}
+.progress-track{width:100%;background:#33415599;border-radius:999px;height:12px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#059669,#34d399);border-radius:999px;width:0%;transition:width .8s}
+.exercise-card{background:#0f172a80;border-radius:.75rem;padding:1rem;border:1px solid #3341554d;transition:all .3s}
+.exercise-card:hover{border-color:#47556966}
+.exercise-num{width:24px;height:24px;border-radius:50%;background:#34d3991a;color:#34d399;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid #34d39933;flex-shrink:0}
+.form-tip{display:flex;align-items:flex-start;gap:.375rem;font-size:.75rem;color:#a5b4fccc;background:#a5b4fc08;border-radius:.5rem;padding:.5rem .75rem;border:1px solid #a5b4fc1a;margin-top:.5rem}
+.form-tip .bulb{flex-shrink:0;margin-top:1px}
+.stats-row{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.75rem;color:#94a3b8;margin-top:.25rem}
+.stats-row .stat{display:flex;align-items:center;gap:.25rem}
+.stats-row .stat-label{color:#64748b}
+.tip-dots{display:flex;gap:.375rem;margin-top:.75rem}
+.tip-dot{width:6px;height:6px;border-radius:50%;background:#475569;transition:all .3s}
+.tip-dot.active{background:#818cf8;transform:scale(1.25)}
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.status-dot.green{background:#34d399}
+.status-dot.gray{background:#64748b}
+.status-dot.indigo{background:#818cf8}
+.badge{padding:.125rem .625rem;border-radius:999px;font-size:.75rem;font-weight:500}
+.badge-emerald{background:#34d3991a;color:#34d399;border:1px solid #34d39933}
+.badge-indigo{background:#818cf81a;color:#818cf8;border:1px solid #818cf833}
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.slide-down{animation:slideDown .4s ease-out}
+.fade-in{animation:fadeIn .5s ease-out}
+.pulse{animation:pulse 2s infinite}
+.rounded-2xl{border-radius:1rem}
+.rounded-xl{border-radius:.75rem}
+.rounded-lg{border-radius:.5rem}
+.rounded-full{border-radius:999px}
+.border{border:1px solid #334155}
+.relative{position:relative}
+.absolute{position:absolute}
+.overflow-hidden{overflow:hidden}
+.w-full{width:100%}
+.h-full{height:100%}
+/* Settings panel */
+.settings-panel{display:none}
+.settings-panel.open{display:block}
+.btn{padding:.5rem 1rem;border-radius:.75rem;font-size:.75rem;font-weight:600;border:none;cursor:pointer;transition:all .25s}
+.btn:hover{transform:translateY(-1px)}
+.btn-emerald{background:#10b981;color:#fff}
+.btn-emerald:hover{background:#059669}
+.btn-indigo{background:#6366f1;color:#fff}
+.btn-indigo:hover{background:#4f46e5}
+.btn-slate{background:#334155;color:#e2e8f0}
+.btn-slate:hover{background:#475569}
+.btn-amber{background:#d97706;color:#fff}
+.btn-amber:hover{background:#b45309}
+.btn-red{background:#ef4444;color:#fff}
+.btn-red:hover{background:#dc2626}
+.input-field{background:#0f172a;border:1px solid #334155;border-radius:.75rem;padding:.5rem .75rem;color:#e2e8f0;font-size:.8rem;width:100%;outline:none;transition:border .2s}
+.input-field:focus{border-color:#10b981}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media(max-width:640px){
+  body{padding:2rem .75rem}
+  .card,.card-glass{padding:1rem}
+  .settings-grid{grid-template-columns:1fr}
+  .day-cell{min-height:52px;padding:.35rem .15rem}
+  .day-cell .day-num{font-size:.8rem}
+  .day-cell .day-label{font-size:.6rem}
+  .day-cell .day-date{font-size:.55rem}
+  .text-xl{font-size:1.15rem}
+  .text-2xl{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="card-glass header-card slide-down">
+    <div>
+      <div class="flex items-center gap-2">
+        <span style="font-size:1.5rem;color:#34d399">&#128170;</span>
+        <h1 class="text-xl font-extrabold text-white">تحدي الكتلة وتقويم القامة</h1>
+      </div>
+      <p class="text-xs text-slate-dark mt-1">برنامج 30 يوم للتحول الجسدي</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="text-left">
+        <div class="text-2xl font-bold text-emerald" id="dayDisplay">اليوم 2</div>
+        <div class="text-xs text-slate-dark" id="dateDisplay">/ 30</div>
+      </div>
+      <button class="btn btn-slate" id="settingsToggle" title="الإعدادات" style="padding:.35rem .6rem;font-size:1rem">&#9881;</button>
+    </div>
+  </div>
+
+  <!-- Settings Panel -->
+  <div class="card settings-panel" id="settingsPanel">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-sm font-bold text-white uppercase tracking-wider">&#9881; الإعدادات</h2>
+      <button class="btn btn-slate" id="settingsClose" style="padding:.2rem .5rem">&#10005;</button>
+    </div>
+    <div class="settings-grid">
+      <div>
+        <label class="text-xs text-slate-dark mb-1" style="display:block">تاريخ البداية (اليوم 1)</label>
+        <input class="input-field" type="date" id="startDateInput">
+        <div class="mt-1 text-xs text-slate" id="startDateHelp">اختر تاريخ أول يوم في التحدي</div>
+      </div>
+      <div>
+        <label class="text-xs text-slate-dark mb-1" style="display:block">مزامنة السيرفر</label>
+        <input class="input-field" type="text" id="serverUrl" placeholder="http://192.168.1.5:8081">
+        <div class="flex gap-2 mt-2">
+          <button class="btn btn-indigo" id="syncFromServer" style="flex:1">&#128259; تحميل</button>
+          <button class="btn btn-emerald" id="syncToServer" style="flex:1">&#128228; رفع</button>
+        </div>
+        <div class="text-xs text-slate mt-1" id="syncStatus"></div>
+      </div>
+      <div>
+        <label class="text-xs text-slate-dark mb-1" style="display:block">تصدير / استيراد</label>
+        <div class="flex gap-2">
+          <button class="btn btn-amber" id="exportBtn" style="flex:1">&#128229; تصدير</button>
+          <button class="btn btn-indigo" id="importBtn" style="flex:1">&#128228; استيراد</button>
+        </div>
+        <input type="file" id="importFileInput" accept=".json" style="display:none">
+      </div>
+      <div>
+        <label class="text-xs text-slate-dark mb-1" style="display:block">إعادة تعيين</label>
+        <button class="btn btn-red" id="resetBtn" style="width:100%">&#128465; إعادة تعيين الكل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Today's Status -->
+  <div class="card fade-in" id="todayCard">
+    <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center gap-3">
+        <span style="font-size:1.5rem" id="todayIcon">&#127947;</span>
+        <div>
+          <div class="text-xs text-slate-dark uppercase tracking-wider font-medium">حالة اليوم</div>
+          <div class="text-lg font-bold text-white" id="todayLabel">يوم تدريب</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-sm text-slate-dark" id="workoutTypeLabel">تمرين A</span>
+        <span class="status-dot green pulse" id="statusDot"></span>
+      </div>
+    </div>
+    <div style="background:#0f172a99;border-radius:.75rem;padding:1rem;border:1px solid #3341554d">
+      <p class="text-sm leading-relaxed text-slate" id="todayMessage">حان وقت بناء الكتلة وتقويم قامتك.</p>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="card-glass">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs font-medium uppercase tracking-wider text-slate-dark">التقدم في التحدي</span>
+      <span class="text-sm font-bold text-emerald" id="progressPct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+    <div class="flex justify-between mt-2">
+      <span class="text-xs text-slate-dark"><span id="completedCount">0</span>/30 يوم مكتمل</span>
+      <span class="text-xs text-slate-dark"><span id="remainingCount">30</span> متبقي</span>
+    </div>
+  </div>
+
+  <!-- Calendar -->
+  <div class="card-glass">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-sm font-bold text-white uppercase tracking-wider">&#128197; التقويم</h2>
+      <span class="text-xs text-slate-dark">اضغط لتسجيل / إلغاء الإكمال</span>
+    </div>
+    <div class="cal-grid" id="calendarGrid"></div>
+  </div>
+
+  <!-- Today's Workout -->
+  <div class="card" id="workoutSection">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-bold text-white flex items-center gap-2">
+        <span style="color:#34d399">&#128170;</span>
+        <span id="workoutTitle">التمرين A - الضغط والكتف</span>
+      </h2>
+      <span class="badge badge-emerald" id="workoutDayLabel">يوم تدريب 1</span>
+    </div>
+    <div class="flex flex-col gap-3" id="exercisesContainer"></div>
+  </div>
+
+  <!-- Posture Tip & Nutrition -->
+  <div class="grid grid-cols-2 gap-4" id="bottomGrid">
+    <div class="card" style="background:linear-gradient(135deg,#1e1b4b33,#1e293be0)">
+      <div class="flex items-center gap-2 mb-3">
+        <span style="font-size:1.125rem">&#128161;</span>
+        <h2 class="text-sm font-bold text-white uppercase tracking-wider">نصيحة القامة</h2>
+      </div>
+      <p class="text-sm leading-relaxed text-slate" id="postureTip">حافظ على كتفيك للخلف وللأسفل أثناء الجلوس.</p>
+      <div class="tip-dots" id="tipDots"></div>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,#78350f33,#1e293be0)">
+      <div class="flex items-center gap-2 mb-3">
+        <span style="font-size:1.125rem">&#127837;</span>
+        <h2 class="text-sm font-bold text-white uppercase tracking-wider">تذكير غذائي</h2>
+      </div>
+      <p class="text-sm leading-relaxed text-slate" id="nutritionTip">تناول فائض 300-500 سعرة حرارية يوميًا.</p>
+      <div class="flex items-center gap-2 mt-3 text-xs" style="color:#fbbf24cc">
+        <span>&#9888;</span>
+        <span>فائض سعري + بروتين عالي = نمو عضلي</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center text-xs" style="color:#475569;padding:1rem 0">
+    مخصص للإكتومورف &mdash; بناء الكتلة وتقويم القامة
+  </div>
+</div>
+
+<script>
+(function(){
+  var TOTAL = 30;
+  var KEY = 'ecto_challenge';
+  var SETTINGS_KEY = 'ecto_settings';
+
+  // ---- Settings ----
+  var settings = loadSettings();
+
+  function defaultSettings(){
+    return {
+      startDate: '2026-06-01',
+      serverUrl: ''
+    };
+  }
+
+  function loadSettings(){
+    try{
+      var r=localStorage.getItem(SETTINGS_KEY);
+      if(r){var p=JSON.parse(r);if(p&&p.startDate) return p}
+    }catch(e){}
+    return defaultSettings();
+  }
+
+  function saveSettings(){
+    try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings))}catch(e){}
+  }
+
+  function getStartDate(){
+    var parts=settings.startDate.split('-');
+    return new Date(+parts[0],+parts[1]-1,+parts[2]);
+  }
+
+  var START = getStartDate();
+  START.setHours(0,0,0,0);
+
+  // ---- Workouts ----
+  var workouts = {
+    A: { label:'التمرين A - الضغط والكتف', exercises:[
+      { name:'Push Ups (تمارين الضغط)', sets:4, reps:'12', rest:'90 ث', tip:'حافظ على استقامة ظهرك، أنزل صدرك للأرض، ولا تثني أسفل ظهرك.' },
+      { name:'Shoulder Press (ضغط الكتف)', sets:4, reps:'12', rest:'90 ث', tip:'ارفع الحقيبة لأعلى حتى تمد ذراعيك بالكامل، لا تقوس ظهرك.' },
+      { name:'Lateral Raise (الكتف الخارجي)', sets:3, reps:'12', rest:'60 ث', tip:'ارفع الحقيبة جانبًا حتى مستوى الكتف، لا تستخدم زخم الجسم.' },
+      { name:'Triceps Dips (ترايسبس)', sets:3, reps:'12', rest:'60 ث', tip:'أنزل جسمك ببطء حتى زاوية 90 درجة بالمرفقين، حافظ على استقامة ظهرك.' },
+      { name:'Side to Side Push Ups', sets:2, reps:'12', rest:'60 ث', tip:'انقل وزنك من جانب لآخر أثناء الضغط، حافظ على توتر عضلاتك الأساسية.' }
+    ]},
+    B: { label:'التمرين B - الكتف والترايسبس', exercises:[
+      { name:'Side to Side Push Ups', sets:2, reps:'12', rest:'60 ث', tip:'انقل وزنك من جانب لآخر أثناء الضغط، حافظ على توتر عضلاتك الأساسية.' },
+      { name:'Shoulder Press (ضغط الكتف)', sets:4, reps:'12', rest:'90 ث', tip:'ارفع الحقيبة لأعلى حتى تمد ذراعيك بالكامل، لا تقوس ظهرك.' },
+      { name:'Triceps Dips (ترايسبس)', sets:3, reps:'12', rest:'60 ث', tip:'أنزل جسمك ببطء حتى زاوية 90 درجة بالمرفقين، حافظ على استقامة ظهرك.' },
+      { name:'Push Ups (تمارين الضغط)', sets:4, reps:'12', rest:'90 ث', tip:'حافظ على استقامة ظهرك، أنزل صدرك للأرض، ولا تثني أسفل ظهرك.' },
+      { name:'Lateral Raise (الكتف الخارجي)', sets:3, reps:'12', rest:'60 ث', tip:'ارفع الحقيبة جانبًا حتى مستوى الكتف، لا تستخدم زخم الجسم.' }
+    ]}
+  };
+
+  var postureTips = [
+    'حافظ على كتفيك للخلف وللأسفل أثناء الجلوس — تخيل خيطًا يسحب صدرك للأعلى.',
+    'لا تنظر لأسفل إلى هاتفك. ارفعه لمستوى العين لمنع انحناء الرقبة الأمامي.',
+    'اضبط مؤقتًا كل 30 دقيقة لتذكير نفسك بمراجعة وضعية جلوسك.',
+    'عند الوقوف، وزّع وزنك بالتساوي على كلا القدمين واشد عضلات بطنك قليلاً.',
+    'نم على ظهرك أو جانبك مع وسادة داعمة — تجنب النوم على البطن.',
+    'قم بضم لوحي كتفيك للخلف طوال اليوم — اضغط عليهما معًا لمدة 5 ثوانٍ.',
+    'يجب أن تكون أذنيك بمحاذاة كتفيك عند النظر من الجانب — تحقق من ذلك كثيرًا.',
+    'عند القيادة، اضبط مسند الرأس بحيث يلمس رأسك فعليًا.',
+    'تجنب الجلوس على الأرائك الناعمة لفترات طويلة — فهي تعزز التحدب.',
+    'ضع شاشتك على مستوى العين حتى لا تضطر للنظر لأسفل.',
+    'خذ استراحة مشي لمدة دقيقتين كل ساعة لإعادة ضبط وضعيتك.',
+    'عند رفع الأوزان، اسحب كتفيك للخلف وللأسفل دائمًا قبل الضغط.',
+    'تنفس بعمق في قفصك الصدري — التنفس السطحي يشد عضلات الرقبة والكتف.',
+    'أبقِ ذقنك مطويًا قليلاً كوضعية راحة طبيعية، لا بارزًا للأمام.',
+    'استخدم وسادة دعم أسفل الظهر عند الجلوس للحفاظ على تقوس الظهر.',
+    'مدّ عضلات صدرك يوميًا — الصدر المشدود يسحب كتفيك للأمام.',
+    'عند استخدام اللابتوب، استخدم لوحة مفاتيح منفصلة لترفع الشاشة لمستوى العين.',
+    'مارس ملائكة الحائط لمدة دقيقتين كل صباح لفتح كتفيك.',
+    'فحص القامة: الأذن فوق الكتف، الكتف فوق الورك، الورق فوق الكاحل.',
+    'لا تقفل ركبتيك عند الوقوف — أبقِهما مثنيتين قليلاً.',
+    'عند الجلوس، أبقِ قدميك مسطحتين على الأرض والركبتين بزاوية 90 درجة.',
+    'لفّ كتفيك للخلف وللأسفل 10 مرات عندما تشعر بهما يتقدمان للأمام.',
+    'أمسك هاتفك على مستوى العين، ليس على مستوى الصدر — لتجنب رقبة التكنولوجيا.',
+    'العضلات الأساسية القوية تدعم القامة الصحيحة — اشد بطنك طوال اليوم.',
+    'عند المشي، تخيل كتابًا على رأسك ليحافظ على استقامة عمودك الفقري.',
+    'اعمل 5 طيّات ذقن الآن — اضغط رأسك للخلف.',
+    'كرسي مكتبك يجب أن يدعم أعلى ظهرك.',
+    'دلّك عضلات رقبتك وأعلى كتفيك لتخفيف التوتر الذي يسحبك للأمام.',
+    'عند أداء Face Pulls، ركّز على الضغط على الكتف الخلفي وليس فقط تحريك الذراعين.',
+    'القامة عادة — كلما لاحظت نفسك محدبًا، صحّح الوضع فورًا.'
+  ];
+
+  var nutritionTips = [
+    'تناول فائض 300-500 سعرة حرارية يوميًا. لا يمكن بناء الكتلة دون وقود إضافي!',
+    'اهدف لـ 1.6-2.2 غرام بروتين لكل كيلوغرام من وزن الجسم. وزّعها على 4-5 وجبات.',
+    'لا تهمل الفطور — ابدأ يومك بالبيض والشوفان ومخفوق البروتين.',
+    'تناول مخفوق البروتين خلال ساعة من التمرين لتعافي مثالي.',
+    'تضمين الدهون الصحية (أفوكادو، مكسرات، زيت زيتون) — غنية بالسعرات وتدعم الهرمونات.',
+    'تناول الكربوهيدرات المعقدة (أرز، بطاطس، شوفان) حول أوقات التمرين.',
+    'تتبع سعراتك لمدة أسبوع على الأقل لتتأكد أنك في فائض فعلي.',
+    'أضف وجبة خفيفة قبل النوم مثل الجبن القريش لتعافي العضلات الليلي.',
+    'اشرب 3-4 لترات ماء يوميًا — الجفاف يضعف وظيفة العضلات.',
+    'لا تخف من الكربوهيدرات — كإكتومورف، هي وقودك الأساسي للنمو.'
+  ];
+
+  // ---- State ----
+  var state = loadState();
+
+  function defaultState(){
+    var d=[];
+    for(var i=0;i<TOTAL;i++) d.push({c:false});
+    return {days:d};
+  }
+
+  function loadState(){
+    try{
+      var r=localStorage.getItem(KEY);
+      if(r){
+        var p=JSON.parse(r);
+        if(p&&p.days&&p.days.length===TOTAL) return p;
+      }
+    }catch(e){}
+    return defaultState();
+  }
+
+  function saveState(){
+    try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+  }
+
+  function isTraining(i){ return i%2===0; }
+
+  function workoutKey(i){
+    var tc=Math.floor(i/2);
+    return tc%2===0?'A':'B';
+  }
+
+  function dayDate(offset){
+    var d=new Date(START);
+    d.setDate(d.getDate()+offset);
+    return d;
+  }
+
+  function isToday(offset){
+    var d=dayDate(offset);
+    var n=new Date();n.setHours(0,0,0,0);
+    return d.getTime()===n.getTime();
+  }
+
+  function isPast(offset){
+    var d=dayDate(offset);
+    var n=new Date();n.setHours(0,0,0,0);
+    d.setHours(0,0,0,0);
+    return d<n;
+  }
+
+  // ---- DOM Refs ----
+  var $=function(id){return document.getElementById(id)};
+  var calendarGrid=$('calendarGrid');
+  var progressBar=$('progressBar');
+  var progressPct=$('progressPct');
+  var completedCount=$('completedCount');
+  var remainingCount=$('remainingCount');
+  var dayDisplay=$('dayDisplay');
+  var dateDisplay=$('dateDisplay');
+  var todayIcon=$('todayIcon');
+  var todayLabel=$('todayLabel');
+  var todayMessage=$('todayMessage');
+  var workoutTypeLabel=$('workoutTypeLabel');
+  var statusDot=$('statusDot');
+  var workoutTitle=$('workoutTitle');
+  var workoutDayLabel=$('workoutDayLabel');
+  var exercisesContainer=$('exercisesContainer');
+  var postureTip=$('postureTip');
+  var tipDots=$('tipDots');
+  var nutritionTip=$('nutritionTip');
+  var settingsPanel=$('settingsPanel');
+  var settingsToggle=$('settingsToggle');
+  var settingsClose=$('settingsClose');
+  var startDateInput=$('startDateInput');
+  var startDateHelp=$('startDateHelp');
+  var exportBtn=$('exportBtn');
+  var importBtn=$('importBtn');
+  var importFileInput=$('importFileInput');
+  var resetBtn=$('resetBtn');
+  var serverUrl=$('serverUrl');
+  var syncFromServer=$('syncFromServer');
+  var syncToServer=$('syncToServer');
+  var syncStatus=$('syncStatus');
+
+  // ---- Settings UI ----
+  settingsToggle.addEventListener('click',function(){settingsPanel.classList.toggle('open')});
+  settingsClose.addEventListener('click',function(){settingsPanel.classList.remove('open')});
+
+  startDateInput.value=settings.startDate;
+  startDateInput.addEventListener('change',function(){
+    var val=this.value;
+    if(val){
+      settings.startDate=val;
+      saveSettings();
+      START=getStartDate();
+      START.setHours(0,0,0,0);
+      // Reset all days when changing start date
+      state=defaultState();
+      saveState();
+      renderAll();
+      startDateHelp.textContent='تم الحفظ! التاريخ المحدث: '+val;
+      setTimeout(function(){startDateHelp.textContent='اختر تاريخ أول يوم في التحدي'},3000);
+    }
+  });
+
+  serverUrl.value=settings.serverUrl;
+  serverUrl.addEventListener('change',function(){
+    settings.serverUrl=this.value.trim();
+    saveSettings();
+  });
+
+  // ---- Export ----
+  exportBtn.addEventListener('click',function(){
+    var data={
+      version:1,
+      startDate:settings.startDate,
+      days:state.days,
+      exportedAt:new Date().toISOString()
+    };
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;
+    a.download='ecto-challenge-'+settings.startDate+'.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  // ---- Import ----
+  importBtn.addEventListener('click',function(){importFileInput.click()});
+  importFileInput.addEventListener('change',function(e){
+    var file=e.target.files[0];
+    if(!file) return;
+    var reader=new FileReader();
+    reader.onload=function(ev){
+      try{
+        var data=JSON.parse(ev.target.result);
+        if(data.days&&data.days.length===TOTAL){
+          state.days=data.days;
+          if(data.startDate){
+            settings.startDate=data.startDate;
+            saveSettings();
+            startDateInput.value=data.startDate;
+            START=getStartDate();
+            START.setHours(0,0,0,0);
+          }
+          saveState();
+          renderAll();
+          alert('تم استيراد التقدم بنجاح!');
+        }else{
+          alert('ملف غير صالح. تأكد أن الملف يحتوي على '+TOTAL+' يوم.');
+        }
+      }catch(err){
+        alert('خطأ في قراءة الملف: '+err.message);
+      }
+    };
+    reader.readAsText(file);
+    importFileInput.value='';
+  });
+
+  // ---- Reset ----
+  resetBtn.addEventListener('click',function(){
+    if(confirm('هل أنت متأكد؟ سيتم حذف كل التقدم المسجل.')){
+      state=defaultState();
+      saveState();
+      renderAll();
+    }
+  });
+
+  // ---- Backend Sync ----
+  function getSyncUrl(){
+    var url=settings.serverUrl.trim();
+    if(!url) return null;
+    if(url.endsWith('/')) url=url.slice(0,-1);
+    return url+'/api/state';
+  }
+
+  syncFromServer.addEventListener('click',function(){
+    var syncUrl=getSyncUrl();
+    if(!syncUrl){syncStatus.textContent='الرجاء إدخال رابط السيرفر';return;}
+    syncStatus.textContent='جاري التحميل...';
+    fetch(syncUrl)
+      .then(function(r){
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return r.json();
+      })
+      .then(function(data){
+        if(data.days&&data.days.length===TOTAL){
+          state.days=data.days;
+          if(data.startDate){
+            settings.startDate=data.startDate;
+            saveSettings();
+            startDateInput.value=data.startDate;
+            START=getStartDate();
+            START.setHours(0,0,0,0);
+          }
+          saveState();
+          renderAll();
+          syncStatus.textContent='تم التحميل من السيرفر!';
+          setTimeout(function(){syncStatus.textContent=''},3000);
+        }else{
+          syncStatus.textContent='بيانات غير صالحة من السيرفر';
+        }
+      })
+      .catch(function(err){
+        syncStatus.textContent='خطأ: '+err.message;
+      });
+  });
+
+  syncToServer.addEventListener('click',function(){
+    var syncUrl=getSyncUrl();
+    if(!syncUrl){syncStatus.textContent='الرجاء إدخال رابط السيرفر';return;}
+    syncStatus.textContent='جاري الرفع...';
+    var payload={days:state.days,startDate:settings.startDate,updatedAt:new Date().toISOString()};
+    fetch(syncUrl,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    })
+      .then(function(r){
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return r.json();
+      })
+      .then(function(data){
+        syncStatus.textContent='تم الرفع إلى السيرفر!';
+        setTimeout(function(){syncStatus.textContent=''},3000);
+      })
+      .catch(function(err){
+        syncStatus.textContent='خطأ: '+err.message;
+      });
+  });
+
+  // ---- Render ----
+  function renderCalendar(){
+    calendarGrid.innerHTML='';
+    for(var i=0;i<TOTAL;i++){
+      var d=dayDate(i);
+      var training=isTraining(i);
+      var completed=state.days[i].c;
+      var today=isToday(i);
+      var past=isPast(i);
+      var future=!past&&!today;
+
+      var cell=document.createElement('div');
+      var cls='day-cell';
+      if(training) cls+=' training'; else cls+=' rest';
+      if(completed) cls+=' completed';
+      if(today) cls+=' today';
+      if(future&&!completed) cls+=' future';
+      cell.className=cls;
+
+      if(!future||completed){
+        cell.addEventListener('click',(function(idx){return function(){toggleDay(idx)}})(i));
+      }
+
+      var check=document.createElement('div');
+      check.className='check-mark';
+      check.textContent='\u2713';
+      cell.appendChild(check);
+
+      var num=document.createElement('div');
+      num.className='day-num';
+      num.textContent=i+1;
+      cell.appendChild(num);
+
+      var label=document.createElement('div');
+      label.className='day-label'+(training?' train':' rest');
+      label.textContent=training?'تمرين':'راحة';
+      cell.appendChild(label);
+
+      var dateEl=document.createElement('div');
+      dateEl.className='day-date';
+      dateEl.textContent=(d.getMonth()+1)+'/'+d.getDate();
+      cell.appendChild(dateEl);
+
+      calendarGrid.appendChild(cell);
+    }
+  }
+
+  function renderProgress(){
+    var completed=0;
+    for(var i=0;i<TOTAL;i++) if(state.days[i].c) completed++;
+    var pct=Math.round(completed/TOTAL*100);
+    progressBar.style.width=pct+'%';
+    progressPct.textContent=pct+'%';
+    completedCount.textContent=completed;
+    remainingCount.textContent=TOTAL-completed;
+  }
+
+  function renderToday(){
+    var now=new Date();now.setHours(0,0,0,0);
+    var todayOffset=Math.round((now-START)/86400000);
+    var todayIdx=Math.max(0,Math.min(todayOffset,TOTAL-1));
+    var training=isTraining(todayIdx);
+    var completed=state.days[todayIdx].c;
+
+    dayDisplay.textContent='اليوم '+(todayIdx+1);
+    dateDisplay.textContent='/ 30';
+
+    if(training){
+      todayIcon.innerHTML='&#127947;';
+      if(completed){
+        todayLabel.innerHTML='يوم تدريب &mdash; مكتمل!';
+        todayMessage.innerHTML='أحسنت! لقد أنهيت تمرين اليوم. حان وقت الأكل والتعافي.';
+        statusDot.className='status-dot gray';
+      } else {
+        todayLabel.innerHTML='يوم تدريب';
+        todayMessage.innerHTML='حان وقت بناء الكتلة وتقويم قامتك. ركّز على الأداء الصحيح قبل الوزن!';
+        statusDot.className='status-dot green pulse';
+      }
+      var wk=workoutKey(todayIdx);
+      workoutTypeLabel.textContent='تمرين '+wk;
+    } else {
+      todayIcon.innerHTML='&#128164;';
+      todayLabel.innerHTML='يوم راحة';
+      todayMessage.innerHTML='الراحة هي وقت نمو العضلات. تناول طعامًا جيدًا، اشرب ماءً كافيًا، وتمارين خفيفة.';
+      statusDot.className='status-dot indigo';
+      workoutTypeLabel.textContent='تعافي';
+    }
+    renderWorkout(todayIdx);
+  }
+
+  function renderWorkout(idx){
+    if(!isTraining(idx)){
+      workoutTitle.innerHTML='يوم راحة &mdash; تعافي واسترخاء';
+      workoutDayLabel.textContent='راحة';
+      workoutDayLabel.className='badge badge-indigo';
+      exercisesContainer.innerHTML='<div style="background:#0f172a80;border-radius:.75rem;padding:1.25rem;border:1px solid #3341554d;text-align:center"><p style="color:#94a3b8;font-size:.875rem">خذ يوم عطلة للتعافي. العضلات تنمو في الراحة، وليس في الصالة.</p><div style="margin-top:.75rem;display:flex;flex-direction:column;gap:.375rem;font-size:.75rem;color:#64748b"><p>&bull; تمارين إطالة خفيفة أو المشي مشجعة</p><p>&bull; تناول فائض سعري مع بروتين عالٍ</p><p>&bull; اشرب 3 لترات ماء اليوم</p></div></div>';
+      return;
+    }
+    var wk=workoutKey(idx);
+    var w=workouts[wk];
+    var tn=Math.floor(idx/2)+1;
+    workoutTitle.textContent=w.label;
+    workoutDayLabel.textContent='يوم تدريب '+tn;
+    workoutDayLabel.className='badge badge-emerald';
+    exercisesContainer.innerHTML='';
+    for(var e=0;e<w.exercises.length;e++){
+      var ex=w.exercises[e];
+      var div=document.createElement('div');
+      div.className='exercise-card';
+      div.innerHTML='<div class="flex items-start justify-between mb-2"><div class="flex items-center gap-2"><span class="exercise-num">'+(e+1)+'</span><span class="font-semibold text-white text-sm">'+ex.name+'</span></div><span style="font-size:.75rem;color:#64748b;font-family:monospace">'+ex.sets+'x'+ex.reps+'</span></div><div class="stats-row"><span class="stat"><span class="stat-label">المجموعات:</span> '+ex.sets+'</span><span class="stat"><span class="stat-label">التكرارات:</span> '+ex.reps+'</span><span class="stat"><span class="stat-label">الراحة:</span> '+ex.rest+'</span></div><div class="form-tip"><span class="bulb">&#128161;</span><span>'+ex.tip+'</span></div>';
+      exercisesContainer.appendChild(div);
+    }
+  }
+
+  function renderTips(){
+    var today=new Date();
+    var doy=Math.floor((today-new Date(today.getFullYear(),0,0))/86400000);
+    var ti=doy%postureTips.length;
+    postureTip.innerHTML=postureTips[ti];
+    tipDots.innerHTML='';
+    for(var i=0;i<7;i++){
+      var dot=document.createElement('span');
+      dot.className='tip-dot'+(i===(ti%7)?' active':'');
+      tipDots.appendChild(dot);
+    }
+    var ni=doy%nutritionTips.length;
+    nutritionTip.innerHTML=nutritionTips[ni];
+  }
+
+  function toggleDay(offset){
+    if(offset<0||offset>=TOTAL) return;
+    state.days[offset].c=!state.days[offset].c;
+    saveState();
+    renderAll();
+  }
+
+  function renderAll(){
+    renderCalendar();
+    renderProgress();
+    renderToday();
+    renderTips();
+  }
+
+  function fixGrid(){
+    var w=window.innerWidth;
+    var cal=document.querySelector('.cal-grid');
+    if(cal) cal.style.gridTemplateColumns='repeat(6,1fr)';
+    var bg=document.getElementById('bottomGrid');
+    if(bg) bg.style.gridTemplateColumns=w<640?'1fr':'1fr 1fr';
+  }
+  window.addEventListener('resize',fixGrid);
+  fixGrid();
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
