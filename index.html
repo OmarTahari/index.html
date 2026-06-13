@@ -1,286 +1,486 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070a0f">
+<meta name="description" content="برنامج 30 يوم لبناء الكتلة العضلية وتقويم القامة — مخصص للإكتومورف">
 <title>تحدي بناء الكتلة وتقويم القامة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* ===== Design Tokens ===== */
+:root{
+  --bg:#070a0f;
+  --bg-glow:#0c1118;
+  --surface:rgba(255,255,255,.025);
+  --surface-2:rgba(255,255,255,.04);
+  --surface-hover:rgba(255,255,255,.06);
+  --inset:rgba(0,0,0,.25);
+  --border:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.13);
+  --text:#eef1f6;
+  --text-muted:#98a2b3;
+  --text-dim:#626c7a;
+  --primary:#10b981;
+  --primary-soft:#34d399;
+  --primary-faint:rgba(16,185,129,.12);
+  --primary-line:rgba(16,185,129,.28);
+  --indigo:#818cf8;
+  --indigo-faint:rgba(129,140,248,.12);
+  --indigo-line:rgba(129,140,248,.28);
+  --amber:#fbbf24;
+  --amber-faint:rgba(251,191,36,.1);
+  --red:#f87171;
+  --radius:16px;
+  --radius-sm:11px;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -24px rgba(0,0,0,.7);
+  --ring:0 0 0 1px var(--border-strong),0 0 0 4px rgba(16,185,129,.12);
+}
 *,::after,::before{box-sizing:border-box;margin:0;padding:0}
-html{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
-body{background:#0f172a;color:#e2e8f0;min-height:100vh;padding:1rem}
-.container{max-width:1024px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
-.card{background:linear-gradient(135deg,#1e293b,#1e293be0);border:1px solid #33415580;border-radius:1rem;padding:1.25rem;transition:all .3s}
-.card:hover{transform:translateY(-1px);box-shadow:0 10px 40px -10px #00000080}
-.card-glass{background:#1e293b99;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #33415580;border-radius:1rem;padding:1.25rem}
-.header-card{display:flex;align-items:center;justify-content:space-between}
-.text-xl{font-size:1.25rem;line-height:1.75rem}
-.text-lg{font-size:1.125rem;line-height:1.75rem}
-.text-sm{font-size:.875rem;line-height:1.25rem}
-.text-xs{font-size:.75rem;line-height:1rem}
-.text-2xl{font-size:1.5rem;line-height:2rem}
-.font-bold{font-weight:700}
-.font-extrabold{font-weight:800}
-.font-medium{font-weight:500}
-.font-semibold{font-weight:600}
-.text-white{color:#fff}
-.text-emerald{color:#34d399}
-.text-slate{color:#94a3b8}
-.text-slate-dark{color:#64748b}
-.text-indigo{color:#a5b4fc}
-.text-amber{color:#fbbf24}
-.tracking-wider{letter-spacing:.1em}
-.uppercase{text-transform:uppercase}
-.text-center{text-align:center}
-.leading-relaxed{line-height:1.625}
-.flex{display:flex}
-.flex-col{flex-direction:column}
-.items-center{align-items:center}
-.items-start{align-items:flex-start}
-.justify-between{justify-content:space-between}
-.justify-center{justify-content:center}
-.gap-1{gap:.25rem}
-.gap-2{gap:.5rem}
-.gap-3{gap:.75rem}
-.gap-4{gap:1rem}
-.flex-wrap{flex-wrap:wrap}
-.grid{display:grid}
-.grid-cols-2{grid-template-columns:repeat(2,1fr)}
-.p-2{padding:.5rem}
-.p-3{padding:.75rem}
-.p-4{padding:1rem}
-.p-5{padding:1.25rem}
-.px-3{padding-left:.75rem;padding-right:.75rem}
-.px-4{padding-left:1rem;padding-right:1rem}
-.py-2{padding-top:.5rem;padding-bottom:.5rem}
-.py-4{padding-top:1rem;padding-bottom:1rem}
-.mt-1{margin-top:.25rem}
-.mt-2{margin-top:.5rem}
-.mt-3{margin-top:.75rem}
-.mt-4{margin-top:1rem}
-.mb-2{margin-bottom:.5rem}
-.mb-3{margin-bottom:.75rem}
-.mb-4{margin-bottom:1rem}
-.cal-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.375rem}
-.day-cell{position:relative;border-radius:.75rem;border:1px solid #334155;padding:.5rem .25rem;text-align:center;cursor:pointer;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .25s;user-select:none}
-.day-cell:hover{transform:translateY(-2px);box-shadow:0 8px 25px -5px #00000066}
-.day-cell.training{background:#1e293b33;border-color:#0478574d}
-.day-cell.rest{background:#1e293b66;border-color:#3341554d;opacity:.65}
-.day-cell.completed{border-color:#10b981;background:#10b9811a}
-.day-cell.today{box-shadow:0 0 0 2px #10b981;outline:2px solid #0f172a;outline-offset:2px}
-.day-cell.future{opacity:.5}
-.day-cell .day-num{font-size:.9rem;font-weight:700;color:#fff;line-height:1.2}
-.day-cell .day-label{font-size:.65rem;font-weight:500;margin-top:2px}
-.day-cell .day-label.train{color:#34d39999}
-.day-cell .day-label.rest{color:#94a3b8}
-.day-cell .day-date{font-size:.6rem;color:#475569;margin-top:1px}
-.day-cell .check-mark{position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;background:#10b981;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700;box-shadow:0 2px 8px #00000066;opacity:0;transform:scale(.5);transition:all .25s}
+html{
+  font-family:'IBM Plex Sans Arabic',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background:var(--bg);
+}
+body{
+  background:
+    radial-gradient(1100px 600px at 100% -10%, rgba(16,185,129,.06), transparent 60%),
+    radial-gradient(900px 500px at 0% 0%, rgba(129,140,248,.05), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  min-height:100vh;min-height:100dvh;
+  padding:0;
+  font-size:15px;
+}
+::selection{background:rgba(16,185,129,.3);color:#fff}
+
+/* ===== Layout ===== */
+.shell{max-width:1080px;margin:0 auto;padding:0 1.25rem 4rem}
+.container{display:flex;flex-direction:column;gap:1rem}
+
+/* ===== App Bar ===== */
+.appbar{
+  position:sticky;top:0;z-index:40;
+  margin:0 -1.25rem 1.25rem;
+  padding:.85rem 1.25rem;
+  background:rgba(7,10,15,.72);
+  backdrop-filter:blur(18px) saturate(180%);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);
+  border-bottom:1px solid var(--border);
+}
+.appbar-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;min-width:0}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,rgba(52,211,153,.22),rgba(16,185,129,.06));
+  border:1px solid var(--primary-line);color:var(--primary-soft);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.brand-text{min-width:0}
+.brand-title{font-size:.98rem;font-weight:700;color:var(--text);letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:.72rem;color:var(--text-dim);margin-top:1px}
+.appbar-actions{display:flex;align-items:center;gap:.65rem}
+.daychip{
+  display:flex;flex-direction:column;align-items:flex-end;padding:.25rem .75rem;
+  border-radius:11px;background:var(--surface);border:1px solid var(--border);
+}
+.daychip .d{font-size:1rem;font-weight:700;color:var(--primary-soft);line-height:1.1;letter-spacing:-.01em}
+.daychip .t{font-size:.62rem;color:var(--text-dim);font-family:'Geist Mono',monospace}
+.icon-btn{
+  width:38px;height:38px;border-radius:11px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  background:var(--surface);border:1px solid var(--border);color:var(--text-muted);
+  transition:background .2s,color .2s,border-color .2s,transform .12s;
+}
+.icon-btn:hover{background:var(--surface-hover);color:var(--text);border-color:var(--border-strong)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{transition:transform .4s ease}
+.icon-btn:hover svg{transform:rotate(45deg)}
+
+/* ===== Cards ===== */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  box-shadow:var(--shadow);
+  transition:border-color .25s,background .25s;
+}
+.card:hover{border-color:var(--border-strong)}
+.card-glass{
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  box-shadow:var(--shadow);
+}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1rem}
+.section-title{display:flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.09em}
+.section-title svg{color:var(--text-dim)}
+.section-hint{font-size:.72rem;color:var(--text-dim)}
+
+/* ===== Today Status ===== */
+.today-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.today-id{display:flex;align-items:center;gap:.85rem}
+.today-icon{
+  width:46px;height:46px;border-radius:13px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--primary-faint);color:var(--primary-soft);border:1px solid var(--primary-line);
+}
+.today-eyebrow{font-size:.68rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.09em;font-weight:600}
+.today-message{
+  background:var(--inset);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:.9rem 1rem;font-size:.9rem;line-height:1.7;color:var(--text-muted);
+}
+
+/* ===== Progress ===== */
+.progress-track{width:100%;background:var(--inset);border:1px solid var(--border);border-radius:999px;height:10px;overflow:hidden;padding:0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-soft));border-radius:999px;width:0%;transition:width .9s cubic-bezier(.22,1,.36,1);box-shadow:0 0 12px rgba(16,185,129,.45)}
+.progress-meta{display:flex;justify-content:space-between;margin-top:.7rem;font-size:.74rem;color:var(--text-dim)}
+.progress-meta b{color:var(--text-muted);font-weight:600}
+
+/* ===== Calendar ===== */
+.cal-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem}
+.day-cell{
+  position:relative;border-radius:var(--radius-sm);border:1px solid var(--border);
+  padding:.55rem .25rem;text-align:center;cursor:pointer;min-height:64px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:var(--surface);
+  transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s,background .2s,box-shadow .2s;
+  user-select:none;
+}
+.day-cell:hover{transform:translateY(-2px);border-color:var(--border-strong);background:var(--surface-hover)}
+.day-cell.training{background:var(--surface);border-color:rgba(16,185,129,.18)}
+.day-cell.rest{background:var(--surface);border-color:var(--border);opacity:.78}
+.day-cell.completed{border-color:var(--primary-line);background:var(--primary-faint)}
+.day-cell.today{box-shadow:0 0 0 1.5px var(--primary),0 0 22px -6px rgba(16,185,129,.7);border-color:transparent}
+.day-cell.future{opacity:.42;cursor:default}
+.day-cell.future:hover{transform:none;background:var(--surface);border-color:var(--border)}
+.day-cell .day-num{font-size:.92rem;font-weight:700;color:var(--text);line-height:1.1}
+.day-cell .day-label{font-size:.62rem;font-weight:500;line-height:1.1}
+.day-cell .day-label.train{color:var(--primary-soft)}
+.day-cell .day-label.rest{color:var(--text-dim)}
+.day-cell .day-date{font-size:.58rem;color:var(--text-dim);font-family:'Geist Mono',monospace}
+.day-cell .check-mark{
+  position:absolute;top:-6px;right:-6px;width:19px;height:19px;border-radius:50%;
+  background:var(--primary);display:flex;align-items:center;justify-content:center;color:#04130d;
+  font-size:11px;font-weight:800;box-shadow:0 2px 10px rgba(16,185,129,.5);
+  opacity:0;transform:scale(.4);transition:all .25s cubic-bezier(.34,1.56,.64,1);
+}
 .day-cell.completed .check-mark{opacity:1;transform:scale(1)}
-html[dir="rtl"] .day-cell .check-mark{right:auto;left:-5px}
-.progress-track{width:100%;background:#33415599;border-radius:999px;height:12px;overflow:hidden}
-.progress-fill{height:100%;background:linear-gradient(90deg,#059669,#34d399);border-radius:999px;width:0%;transition:width .8s}
-.exercise-card{background:#0f172a80;border-radius:.75rem;padding:1rem;border:1px solid #3341554d;transition:all .3s}
-.exercise-card:hover{border-color:#47556966}
-.exercise-num{width:24px;height:24px;border-radius:50%;background:#34d3991a;color:#34d399;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid #34d39933;flex-shrink:0}
-.form-tip{display:flex;align-items:flex-start;gap:.375rem;font-size:.75rem;color:#a5b4fccc;background:#a5b4fc08;border-radius:.5rem;padding:.5rem .75rem;border:1px solid #a5b4fc1a;margin-top:.5rem}
-.form-tip .bulb{flex-shrink:0;margin-top:1px}
-.stats-row{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.75rem;color:#94a3b8;margin-top:.25rem}
-.stats-row .stat{display:flex;align-items:center;gap:.25rem}
-.stats-row .stat-label{color:#64748b}
-.tip-dots{display:flex;gap:.375rem;margin-top:.75rem}
-.tip-dot{width:6px;height:6px;border-radius:50%;background:#475569;transition:all .3s}
-.tip-dot.active{background:#818cf8;transform:scale(1.25)}
-.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.status-dot.green{background:#34d399}
-.status-dot.gray{background:#64748b}
-.status-dot.indigo{background:#818cf8}
-.badge{padding:.125rem .625rem;border-radius:999px;font-size:.75rem;font-weight:500}
-.badge-emerald{background:#34d3991a;color:#34d399;border:1px solid #34d39933}
-.badge-indigo{background:#818cf81a;color:#818cf8;border:1px solid #818cf833}
-@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
-@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.slide-down{animation:slideDown .4s ease-out}
-.fade-in{animation:fadeIn .5s ease-out}
-.pulse{animation:pulse 2s infinite}
-.rounded-2xl{border-radius:1rem}
-.rounded-xl{border-radius:.75rem}
-.rounded-lg{border-radius:.5rem}
-.rounded-full{border-radius:999px}
-.border{border:1px solid #334155}
-.relative{position:relative}
-.absolute{position:absolute}
-.overflow-hidden{overflow:hidden}
-.w-full{width:100%}
-.h-full{height:100%}
-/* Settings panel */
+html[dir="rtl"] .day-cell .check-mark{right:auto;left:-6px}
+.cal-legend{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.legend-item{display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:var(--text-dim)}
+.legend-swatch{width:11px;height:11px;border-radius:4px;border:1px solid var(--border-strong)}
+.legend-swatch.train{background:var(--primary-faint);border-color:var(--primary-line)}
+.legend-swatch.rest{background:var(--surface)}
+.legend-swatch.done{background:var(--primary);border-color:var(--primary)}
+
+/* ===== Workout ===== */
+.workout-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
+.workout-title{display:flex;align-items:center;gap:.6rem;font-size:1.05rem;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.workout-title svg{color:var(--primary-soft);flex-shrink:0}
+.exercise-card{
+  background:var(--inset);border-radius:var(--radius-sm);padding:1rem;border:1px solid var(--border);
+  transition:border-color .25s,background .25s;
+}
+.exercise-card:hover{border-color:var(--border-strong);background:rgba(0,0,0,.32)}
+.exercise-num{
+  width:26px;height:26px;border-radius:8px;background:var(--primary-faint);color:var(--primary-soft);
+  font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--primary-line);flex-shrink:0;font-family:'Geist Mono',monospace;
+}
+.rep-tag{font-size:.72rem;color:var(--text-muted);font-family:'Geist Mono',monospace;background:var(--surface-2);border:1px solid var(--border);padding:.15rem .5rem;border-radius:7px}
+.form-tip{display:flex;align-items:flex-start;gap:.5rem;font-size:.78rem;line-height:1.6;color:var(--text-muted);background:var(--indigo-faint);border-radius:9px;padding:.6rem .75rem;border:1px solid var(--indigo-line);margin-top:.7rem}
+.form-tip .bulb{flex-shrink:0;margin-top:1px;color:var(--indigo)}
+.form-tip .bulb svg{display:block}
+.stats-row{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.76rem;color:var(--text-muted);margin-top:.6rem}
+.stats-row .stat{display:flex;align-items:center;gap:.3rem}
+.stats-row .stat-label{color:var(--text-dim)}
+.rest-block{
+  background:var(--inset);border-radius:var(--radius-sm);padding:1.4rem;border:1px solid var(--border);text-align:center;
+}
+.rest-list{margin-top:1rem;display:flex;flex-direction:column;gap:.5rem;font-size:.78rem;color:var(--text-dim);align-items:center}
+.rest-list .ri{display:flex;align-items:center;gap:.5rem}
+.rest-list .ri svg{color:var(--primary-soft);flex-shrink:0}
+
+/* ===== Tip / Nutrition ===== */
+.tip-icon{
+  width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.tip-icon.posture{background:var(--indigo-faint);color:var(--indigo);border:1px solid var(--indigo-line)}
+.tip-icon.nutri{background:var(--amber-faint);color:var(--amber);border:1px solid rgba(251,191,36,.25)}
+.tip-dots{display:flex;gap:.4rem;margin-top:1rem}
+.tip-dot{width:6px;height:6px;border-radius:50%;background:var(--border-strong);transition:all .35s}
+.tip-dot.active{background:var(--indigo);transform:scale(1.3);box-shadow:0 0 8px rgba(129,140,248,.6)}
+.nutri-warn{display:flex;align-items:center;gap:.5rem;margin-top:1rem;font-size:.74rem;color:var(--amber)}
+.nutri-warn svg{flex-shrink:0}
+
+/* ===== Status dot / Badge ===== */
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.status-dot.green{background:var(--primary-soft);box-shadow:0 0 0 4px rgba(52,211,153,.15)}
+.status-dot.gray{background:var(--text-dim)}
+.status-dot.indigo{background:var(--indigo);box-shadow:0 0 0 4px rgba(129,140,248,.15)}
+.chip-status{display:flex;align-items:center;gap:.45rem;font-size:.78rem;color:var(--text-muted);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:.25rem .7rem}
+.badge{padding:.2rem .65rem;border-radius:999px;font-size:.72rem;font-weight:600;white-space:nowrap}
+.badge-emerald{background:var(--primary-faint);color:var(--primary-soft);border:1px solid var(--primary-line)}
+.badge-indigo{background:var(--indigo-faint);color:var(--indigo);border:1px solid var(--indigo-line)}
+
+/* ===== Settings ===== */
 .settings-panel{display:none}
-.settings-panel.open{display:block}
-.btn{padding:.5rem 1rem;border-radius:.75rem;font-size:.75rem;font-weight:600;border:none;cursor:pointer;transition:all .25s}
-.btn:hover{transform:translateY(-1px)}
-.btn-emerald{background:#10b981;color:#fff}
-.btn-emerald:hover{background:#059669}
-.btn-indigo{background:#6366f1;color:#fff}
-.btn-indigo:hover{background:#4f46e5}
-.btn-slate{background:#334155;color:#e2e8f0}
-.btn-slate:hover{background:#475569}
-.btn-amber{background:#d97706;color:#fff}
-.btn-amber:hover{background:#b45309}
-.btn-red{background:#ef4444;color:#fff}
-.btn-red:hover{background:#dc2626}
-.input-field{background:#0f172a;border:1px solid #334155;border-radius:.75rem;padding:.5rem .75rem;color:#e2e8f0;font-size:.8rem;width:100%;outline:none;transition:border .2s}
-.input-field:focus{border-color:#10b981}
-.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.settings-panel.open{display:block;animation:slideDown .35s cubic-bezier(.22,1,.36,1)}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field-label{font-size:.72rem;color:var(--text-muted);font-weight:600;margin-bottom:.4rem;display:block}
+.field-help{margin-top:.45rem;font-size:.72rem;color:var(--text-dim)}
+.input-field{
+  background:var(--inset);border:1px solid var(--border);border-radius:10px;
+  padding:.6rem .8rem;color:var(--text);font-size:.85rem;width:100%;outline:none;font-family:inherit;
+  transition:border-color .2s,box-shadow .2s;
+}
+.input-field::placeholder{color:var(--text-dim)}
+.input-field:focus{border-color:var(--primary-line);box-shadow:0 0 0 3px var(--primary-faint)}
+input[type="date"].input-field{color-scheme:dark}
+
+/* ===== Buttons ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.55rem .9rem;border-radius:10px;font-size:.78rem;font-weight:600;
+  border:1px solid transparent;cursor:pointer;font-family:inherit;
+  transition:background .2s,border-color .2s,transform .12s,box-shadow .2s;
+}
+.btn:active{transform:scale(.97)}
+.btn svg{flex-shrink:0}
+.btn-emerald{background:var(--primary);color:#04130d}
+.btn-emerald:hover{background:var(--primary-soft);box-shadow:0 6px 18px -8px rgba(16,185,129,.7)}
+.btn-indigo{background:var(--surface-2);color:var(--indigo);border-color:var(--indigo-line)}
+.btn-indigo:hover{background:var(--indigo-faint)}
+.btn-slate{background:var(--surface-2);color:var(--text);border-color:var(--border)}
+.btn-slate:hover{background:var(--surface-hover);border-color:var(--border-strong)}
+.btn-amber{background:var(--surface-2);color:var(--amber);border-color:rgba(251,191,36,.25)}
+.btn-amber:hover{background:var(--amber-faint)}
+.btn-red{background:var(--surface-2);color:var(--red);border-color:rgba(248,113,113,.25)}
+.btn-red:hover{background:rgba(248,113,113,.12)}
+
+/* ===== Footer ===== */
+.foot{text-align:center;font-size:.74rem;color:var(--text-dim);padding:1.5rem 0 .5rem}
+
+/* ===== Animations ===== */
+@keyframes slideDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.45)}50%{box-shadow:0 0 0 6px rgba(52,211,153,0)}}
+.slide-down{animation:slideDown .4s cubic-bezier(.22,1,.36,1)}
+.fade-in{animation:fadeIn .5s cubic-bezier(.22,1,.36,1) both}
+.fade-in.d1{animation-delay:.05s}.fade-in.d2{animation-delay:.1s}.fade-in.d3{animation-delay:.15s}.fade-in.d4{animation-delay:.2s}
+.pulse{animation:pulseDot 2s infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Utilities (referenced by JS-injected markup) ===== */
+.flex{display:flex}.flex-col{flex-direction:column}
+.items-center{align-items:center}.items-start{align-items:flex-start}
+.justify-between{justify-content:space-between}.justify-center{justify-content:center}
+.flex-wrap{flex-wrap:wrap}
+.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}
+.grid{display:grid}.grid-cols-2{grid-template-columns:repeat(2,1fr)}
+.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}
+.text-sm{font-size:.875rem}.text-xs{font-size:.75rem}.text-lg{font-size:1.05rem}
+.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-medium{font-weight:500}
+.leading-relaxed{line-height:1.7}
+.text-white{color:var(--text)}.text-slate{color:var(--text-muted)}.text-slate-dark{color:var(--text-dim)}
+.text-emerald{color:var(--primary-soft)}
+.uppercase{text-transform:uppercase}.tracking-wider{letter-spacing:.08em}.text-center{text-align:center}
+.w-full{width:100%}.relative{position:relative}
+
 @media(max-width:640px){
-  body{padding:2rem .75rem}
-  .card,.card-glass{padding:1rem}
+  .shell{padding:0 1rem 3rem}
+  .appbar{margin:0 -1rem 1rem;padding:.75rem 1rem}
+  .appbar-inner{padding:0}
+  .card,.card-glass{padding:1.1rem}
   .settings-grid{grid-template-columns:1fr}
-  .day-cell{min-height:52px;padding:.35rem .15rem}
-  .day-cell .day-num{font-size:.8rem}
-  .day-cell .day-label{font-size:.6rem}
-  .day-cell .day-date{font-size:.55rem}
-  .text-xl{font-size:1.15rem}
-  .text-2xl{font-size:1.5rem}
+  .cal-grid{gap:.4rem}
+  .day-cell{min-height:54px;padding:.4rem .15rem}
+  .day-cell .day-num{font-size:.82rem}
+  .brand-title{font-size:.9rem;max-width:42vw}
+  .brand-sub{display:none}
+  .workout-title{font-size:.98rem}
 }
 </style>
 </head>
 <body>
-<div class="container">
+<div class="shell">
 
-  <!-- Header -->
-  <div class="card-glass header-card slide-down">
-    <div>
-      <div class="flex items-center gap-2">
-        <span style="font-size:1.5rem;color:#34d399">&#128170;</span>
-        <h1 class="text-xl font-extrabold text-white">تحدي الكتلة وتقويم القامة</h1>
-      </div>
-      <p class="text-xs text-slate-dark mt-1">برنامج 30 يوم للتحول الجسدي</p>
-    </div>
-    <div class="flex items-center gap-3">
-      <div class="text-left">
-        <div class="text-2xl font-bold text-emerald" id="dayDisplay">اليوم 2</div>
-        <div class="text-xs text-slate-dark" id="dateDisplay">/ 30</div>
-      </div>
-      <button class="btn btn-slate" id="settingsToggle" title="الإعدادات" style="padding:.35rem .6rem;font-size:1rem">&#9881;</button>
-    </div>
-  </div>
-
-  <!-- Settings Panel -->
-  <div class="card settings-panel" id="settingsPanel">
-    <div class="flex items-center justify-between mb-3">
-      <h2 class="text-sm font-bold text-white uppercase tracking-wider">&#9881; الإعدادات</h2>
-      <button class="btn btn-slate" id="settingsClose" style="padding:.2rem .5rem">&#10005;</button>
-    </div>
-    <div class="settings-grid">
-      <div>
-        <label class="text-xs text-slate-dark mb-1" style="display:block">تاريخ البداية (اليوم 1)</label>
-        <input class="input-field" type="date" id="startDateInput">
-        <div class="mt-1 text-xs text-slate" id="startDateHelp">اختر تاريخ أول يوم في التحدي</div>
-      </div>
-      <div>
-        <label class="text-xs text-slate-dark mb-1" style="display:block">مزامنة السيرفر</label>
-        <input class="input-field" type="text" id="serverUrl" placeholder="http://192.168.1.5:8081">
-        <div class="flex gap-2 mt-2">
-          <button class="btn btn-indigo" id="syncFromServer" style="flex:1">&#128259; تحميل</button>
-          <button class="btn btn-emerald" id="syncToServer" style="flex:1">&#128228; رفع</button>
+  <!-- App Bar -->
+  <header class="appbar slide-down">
+    <div class="appbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="M21 21l-1-1"/><path d="M3 3l1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+        </span>
+        <div class="brand-text">
+          <h1 class="brand-title">تحدي الكتلة وتقويم القامة</h1>
+          <p class="brand-sub">برنامج 30 يوم للتحول الجسدي</p>
         </div>
-        <div class="text-xs text-slate mt-1" id="syncStatus"></div>
       </div>
-      <div>
-        <label class="text-xs text-slate-dark mb-1" style="display:block">تصدير / استيراد</label>
-        <div class="flex gap-2">
-          <button class="btn btn-amber" id="exportBtn" style="flex:1">&#128229; تصدير</button>
-          <button class="btn btn-indigo" id="importBtn" style="flex:1">&#128228; استيراد</button>
+      <div class="appbar-actions">
+        <div class="daychip">
+          <span class="d" id="dayDisplay">اليوم 2</span>
+          <span class="t" id="dateDisplay">/ 30</span>
         </div>
-        <input type="file" id="importFileInput" accept=".json" style="display:none">
-      </div>
-      <div>
-        <label class="text-xs text-slate-dark mb-1" style="display:block">إعادة تعيين</label>
-        <button class="btn btn-red" id="resetBtn" style="width:100%">&#128465; إعادة تعيين الكل</button>
+        <button class="icon-btn" id="settingsToggle" title="الإعدادات" aria-label="الإعدادات">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
       </div>
     </div>
-  </div>
+  </header>
 
-  <!-- Today's Status -->
-  <div class="card fade-in" id="todayCard">
-    <div class="flex items-center justify-between mb-3">
-      <div class="flex items-center gap-3">
-        <span style="font-size:1.5rem" id="todayIcon">&#127947;</span>
+  <div class="container">
+
+    <!-- Settings Panel -->
+    <section class="card settings-panel" id="settingsPanel" aria-label="الإعدادات">
+      <div class="section-head" style="margin-bottom:1.1rem">
+        <span class="section-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          الإعدادات
+        </span>
+        <button class="icon-btn" id="settingsClose" aria-label="إغلاق" style="width:32px;height:32px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="settings-grid">
         <div>
-          <div class="text-xs text-slate-dark uppercase tracking-wider font-medium">حالة اليوم</div>
-          <div class="text-lg font-bold text-white" id="todayLabel">يوم تدريب</div>
+          <label class="field-label" for="startDateInput">تاريخ البداية (اليوم 1)</label>
+          <input class="input-field" type="date" id="startDateInput">
+          <div class="field-help" id="startDateHelp">اختر تاريخ أول يوم في التحدي</div>
+        </div>
+        <div>
+          <label class="field-label" for="serverUrl">مزامنة السيرفر</label>
+          <input class="input-field" type="text" id="serverUrl" placeholder="http://192.168.1.5:8081">
+          <div class="flex gap-2 mt-2">
+            <button class="btn btn-indigo" id="syncFromServer" style="flex:1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M4 21h16"/></svg>
+              تحميل
+            </button>
+            <button class="btn btn-emerald" id="syncToServer" style="flex:1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="m8 13 4-4 4 4"/><path d="M4 3h16"/></svg>
+              رفع
+            </button>
+          </div>
+          <div class="field-help" id="syncStatus"></div>
+        </div>
+        <div>
+          <label class="field-label">تصدير / استيراد</label>
+          <div class="flex gap-2">
+            <button class="btn btn-amber" id="exportBtn" style="flex:1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+              تصدير
+            </button>
+            <button class="btn btn-slate" id="importBtn" style="flex:1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+              استيراد
+            </button>
+          </div>
+          <input type="file" id="importFileInput" accept=".json" style="display:none">
+        </div>
+        <div>
+          <label class="field-label">إعادة تعيين</label>
+          <button class="btn btn-red w-full" id="resetBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            إعادة تعيين الكل
+          </button>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <span class="text-sm text-slate-dark" id="workoutTypeLabel">تمرين A</span>
-        <span class="status-dot green pulse" id="statusDot"></span>
+    </section>
+
+    <!-- Today's Status -->
+    <section class="card fade-in d1" id="todayCard">
+      <div class="today-head">
+        <div class="today-id">
+          <span class="today-icon" id="todayIcon" aria-hidden="true"></span>
+          <div>
+            <div class="today-eyebrow">حالة اليوم</div>
+            <div class="text-lg font-bold text-white" id="todayLabel">يوم تدريب</div>
+          </div>
+        </div>
+        <div class="chip-status">
+          <span id="workoutTypeLabel">تمرين A</span>
+          <span class="status-dot green pulse" id="statusDot"></span>
+        </div>
       </div>
-    </div>
-    <div style="background:#0f172a99;border-radius:.75rem;padding:1rem;border:1px solid #3341554d">
-      <p class="text-sm leading-relaxed text-slate" id="todayMessage">حان وقت بناء الكتلة وتقويم قامتك.</p>
-    </div>
-  </div>
+      <div class="today-message" id="todayMessage">حان وقت بناء الكتلة وتقويم قامتك.</div>
+    </section>
 
-  <!-- Progress Bar -->
-  <div class="card-glass">
-    <div class="flex items-center justify-between mb-2">
-      <span class="text-xs font-medium uppercase tracking-wider text-slate-dark">التقدم في التحدي</span>
-      <span class="text-sm font-bold text-emerald" id="progressPct">0%</span>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressBar"></div>
-    </div>
-    <div class="flex justify-between mt-2">
-      <span class="text-xs text-slate-dark"><span id="completedCount">0</span>/30 يوم مكتمل</span>
-      <span class="text-xs text-slate-dark"><span id="remainingCount">30</span> متبقي</span>
-    </div>
-  </div>
-
-  <!-- Calendar -->
-  <div class="card-glass">
-    <div class="flex items-center justify-between mb-3">
-      <h2 class="text-sm font-bold text-white uppercase tracking-wider">&#128197; التقويم</h2>
-      <span class="text-xs text-slate-dark">اضغط لتسجيل / إلغاء الإكمال</span>
-    </div>
-    <div class="cal-grid" id="calendarGrid"></div>
-  </div>
-
-  <!-- Today's Workout -->
-  <div class="card" id="workoutSection">
-    <div class="flex items-center justify-between mb-4">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2">
-        <span style="color:#34d399">&#128170;</span>
-        <span id="workoutTitle">التمرين A - الضغط والكتف</span>
-      </h2>
-      <span class="badge badge-emerald" id="workoutDayLabel">يوم تدريب 1</span>
-    </div>
-    <div class="flex flex-col gap-3" id="exercisesContainer"></div>
-  </div>
-
-  <!-- Posture Tip & Nutrition -->
-  <div class="grid grid-cols-2 gap-4" id="bottomGrid">
-    <div class="card" style="background:linear-gradient(135deg,#1e1b4b33,#1e293be0)">
-      <div class="flex items-center gap-2 mb-3">
-        <span style="font-size:1.125rem">&#128161;</span>
-        <h2 class="text-sm font-bold text-white uppercase tracking-wider">نصيحة القامة</h2>
+    <!-- Progress -->
+    <section class="card-glass fade-in d2">
+      <div class="section-head" style="margin-bottom:.9rem">
+        <span class="section-title">التقدم في التحدي</span>
+        <span class="text-sm font-bold text-emerald" id="progressPct">0%</span>
       </div>
-      <p class="text-sm leading-relaxed text-slate" id="postureTip">حافظ على كتفيك للخلف وللأسفل أثناء الجلوس.</p>
-      <div class="tip-dots" id="tipDots"></div>
-    </div>
-    <div class="card" style="background:linear-gradient(135deg,#78350f33,#1e293be0)">
-      <div class="flex items-center gap-2 mb-3">
-        <span style="font-size:1.125rem">&#127837;</span>
-        <h2 class="text-sm font-bold text-white uppercase tracking-wider">تذكير غذائي</h2>
+      <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+      <div class="progress-meta">
+        <span><b id="completedCount">0</b> / 30 يوم مكتمل</span>
+        <span><b id="remainingCount">30</b> يوم متبقي</span>
       </div>
-      <p class="text-sm leading-relaxed text-slate" id="nutritionTip">تناول فائض 300-500 سعرة حرارية يوميًا.</p>
-      <div class="flex items-center gap-2 mt-3 text-xs" style="color:#fbbf24cc">
-        <span>&#9888;</span>
-        <span>فائض سعري + بروتين عالي = نمو عضلي</span>
-      </div>
-    </div>
-  </div>
+    </section>
 
-  <div class="text-center text-xs" style="color:#475569;padding:1rem 0">
-    مخصص للإكتومورف &mdash; بناء الكتلة وتقويم القامة
+    <!-- Calendar -->
+    <section class="card-glass fade-in d3">
+      <div class="section-head">
+        <span class="section-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+          التقويم
+        </span>
+        <span class="section-hint">اضغط لتسجيل / إلغاء الإكمال</span>
+      </div>
+      <div class="cal-grid" id="calendarGrid"></div>
+      <div class="cal-legend">
+        <span class="legend-item"><span class="legend-swatch train"></span>يوم تدريب</span>
+        <span class="legend-item"><span class="legend-swatch rest"></span>يوم راحة</span>
+        <span class="legend-item"><span class="legend-swatch done"></span>مكتمل</span>
+      </div>
+    </section>
+
+    <!-- Today's Workout -->
+    <section class="card fade-in d4" id="workoutSection">
+      <div class="workout-head">
+        <h2 class="workout-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+          <span id="workoutTitle">التمرين A - الضغط والكتف</span>
+        </h2>
+        <span class="badge badge-emerald" id="workoutDayLabel">يوم تدريب 1</span>
+      </div>
+      <div class="flex flex-col gap-3" id="exercisesContainer"></div>
+    </section>
+
+    <!-- Posture Tip & Nutrition -->
+    <div class="grid grid-cols-2 gap-4 fade-in d4" id="bottomGrid">
+      <section class="card">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="tip-icon posture" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+          </span>
+          <h2 class="section-title" style="margin:0">نصيحة القامة</h2>
+        </div>
+        <p class="text-sm leading-relaxed text-slate" id="postureTip">حافظ على كتفيك للخلف وللأسفل أثناء الجلوس.</p>
+        <div class="tip-dots" id="tipDots"></div>
+      </section>
+      <section class="card">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="tip-icon nutri" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-2.8-2.5-7-1.5-7 2.5C5 14 9 18 12 20c3-2 7-6 7-9.5 0-4-4.2-5-7-2.5"/><path d="M12 8c0-2 1-4 3-5"/></svg>
+          </span>
+          <h2 class="section-title" style="margin:0">تذكير غذائي</h2>
+        </div>
+        <p class="text-sm leading-relaxed text-slate" id="nutritionTip">تناول فائض 300-500 سعرة حرارية يوميًا.</p>
+        <div class="nutri-warn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <span>فائض سعري + بروتين عالي = نمو عضلي</span>
+        </div>
+      </section>
+    </div>
+
+    <p class="foot">مخصص للإكتومورف &mdash; بناء الكتلة وتقويم القامة</p>
   </div>
 </div>
 
@@ -289,6 +489,14 @@ html[dir="rtl"] .day-cell .check-mark{right:auto;left:-5px}
   var TOTAL = 30;
   var KEY = 'ecto_challenge';
   var SETTINGS_KEY = 'ecto_settings';
+
+  /* ---- Inline icon helpers (premium SVG, currentColor) ---- */
+  var ICONS = {
+    train:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>',
+    rest:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    bulb:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>',
+    dot:'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>'
+  };
 
   // ---- Settings ----
   var settings = loadSettings();
@@ -686,7 +894,7 @@ html[dir="rtl"] .day-cell .check-mark{right:auto;left:-5px}
     dateDisplay.textContent='/ 30';
 
     if(training){
-      todayIcon.innerHTML='&#127947;';
+      todayIcon.innerHTML=ICONS.train;
       if(completed){
         todayLabel.innerHTML='يوم تدريب &mdash; مكتمل!';
         todayMessage.innerHTML='أحسنت! لقد أنهيت تمرين اليوم. حان وقت الأكل والتعافي.';
@@ -699,7 +907,7 @@ html[dir="rtl"] .day-cell .check-mark{right:auto;left:-5px}
       var wk=workoutKey(todayIdx);
       workoutTypeLabel.textContent='تمرين '+wk;
     } else {
-      todayIcon.innerHTML='&#128164;';
+      todayIcon.innerHTML=ICONS.rest;
       todayLabel.innerHTML='يوم راحة';
       todayMessage.innerHTML='الراحة هي وقت نمو العضلات. تناول طعامًا جيدًا، اشرب ماءً كافيًا، وتمارين خفيفة.';
       statusDot.className='status-dot indigo';
@@ -713,7 +921,7 @@ html[dir="rtl"] .day-cell .check-mark{right:auto;left:-5px}
       workoutTitle.innerHTML='يوم راحة &mdash; تعافي واسترخاء';
       workoutDayLabel.textContent='راحة';
       workoutDayLabel.className='badge badge-indigo';
-      exercisesContainer.innerHTML='<div style="background:#0f172a80;border-radius:.75rem;padding:1.25rem;border:1px solid #3341554d;text-align:center"><p style="color:#94a3b8;font-size:.875rem">خذ يوم عطلة للتعافي. العضلات تنمو في الراحة، وليس في الصالة.</p><div style="margin-top:.75rem;display:flex;flex-direction:column;gap:.375rem;font-size:.75rem;color:#64748b"><p>&bull; تمارين إطالة خفيفة أو المشي مشجعة</p><p>&bull; تناول فائض سعري مع بروتين عالٍ</p><p>&bull; اشرب 3 لترات ماء اليوم</p></div></div>';
+      exercisesContainer.innerHTML='<div class="rest-block"><p class="text-sm text-slate">خذ يوم عطلة للتعافي. العضلات تنمو في الراحة، وليس في الصالة.</p><div class="rest-list"><span class="ri">'+ICONS.dot+'<span>تمارين إطالة خفيفة أو المشي مشجعة</span></span><span class="ri">'+ICONS.dot+'<span>تناول فائض سعري مع بروتين عالٍ</span></span><span class="ri">'+ICONS.dot+'<span>اشرب 3 لترات ماء اليوم</span></span></div></div>';
       return;
     }
     var wk=workoutKey(idx);
@@ -727,7 +935,7 @@ html[dir="rtl"] .day-cell .check-mark{right:auto;left:-5px}
       var ex=w.exercises[e];
       var div=document.createElement('div');
       div.className='exercise-card';
-      div.innerHTML='<div class="flex items-start justify-between mb-2"><div class="flex items-center gap-2"><span class="exercise-num">'+(e+1)+'</span><span class="font-semibold text-white text-sm">'+ex.name+'</span></div><span style="font-size:.75rem;color:#64748b;font-family:monospace">'+ex.sets+'x'+ex.reps+'</span></div><div class="stats-row"><span class="stat"><span class="stat-label">المجموعات:</span> '+ex.sets+'</span><span class="stat"><span class="stat-label">التكرارات:</span> '+ex.reps+'</span><span class="stat"><span class="stat-label">الراحة:</span> '+ex.rest+'</span></div><div class="form-tip"><span class="bulb">&#128161;</span><span>'+ex.tip+'</span></div>';
+      div.innerHTML='<div class="flex items-start justify-between mb-2"><div class="flex items-center gap-2"><span class="exercise-num">'+(e+1)+'</span><span class="font-semibold text-white text-sm">'+ex.name+'</span></div><span class="rep-tag">'+ex.sets+'×'+ex.reps+'</span></div><div class="stats-row"><span class="stat"><span class="stat-label">المجموعات:</span> '+ex.sets+'</span><span class="stat"><span class="stat-label">التكرارات:</span> '+ex.reps+'</span><span class="stat"><span class="stat-label">الراحة:</span> '+ex.rest+'</span></div><div class="form-tip"><span class="bulb">'+ICONS.bulb+'</span><span>'+ex.tip+'</span></div>';
       exercisesContainer.appendChild(div);
     }
   }
